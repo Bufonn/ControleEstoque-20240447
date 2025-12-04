@@ -1,6 +1,6 @@
 package com.controleestoque.apiestoque.model;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonBackReference;
 
 import jakarta.persistence.*;
 
@@ -18,7 +18,7 @@ public class Estoque {
     // É o lado 'proprietário' que contém a chave estrangeira (FK).
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "produto_id", nullable = false) // Define a FK na tabela tb_estoques.
-    @JsonIgnore
+    @JsonBackReference
     private Produto produto;
 
     // Construtores, Getters e Setters...
